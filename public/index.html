@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Negrotype</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=PT+Mono&display=swap">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="page">
+        <h1 class="logo"><span class="dot"></span>Negrotype</h1>
+
+        <!-- настройки -->
+        <div class="settings">
+            <div class="part">
+                <span class="label">режим</span>
+                <div class="group" id="mode-group">
+                    <button class="btn active" onclick="setMode(this, 'time')">время</button>
+                    <button class="btn" onclick="setMode(this, 'words')">слова</button>
+                </div>
+            </div>
+
+            <div class="part">
+            <span class="label">количество</span>
+            <div class="group" id="time-group">
+                <button class="btn" onclick="setAmount(this)">15</button>
+                <button class="btn active" onclick="setAmount(this)">30</button>
+                <button class="btn" onclick="setAmount(this)">60</button>
+                <button class="btn" onclick="setAmount(this)">120</button>
+            </div>
+
+            <div class="group" id="words-group" style="display: none;">
+                <button class="btn" onclick="setAmount(this)">10</button>
+                <button class="btn active" onclick="setAmount(this)">25</button>
+                <button class="btn" onclick="setAmount(this)">50</button>
+                <button class="btn" onclick="setAmount(this)">100</button>
+            </div>
+            </div>
+        </div>
+
+        <div id="info" class="info"></div>
+
+        <!-- текст для набора -->
+        <div class="box">
+            <div id="word-container"></div>
+        </div>
+
+        <input id="hidden-input" class="hidden-input" autocomplete="off" spellcheck="false">
+
+        <button class="restart" onclick="restart()">заново</button>
+    </div>
+
+    <script src="words.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,156 @@
+body {
+    margin: 0;
+    background-color: #f3efe6;
+    color: #2f3e46;
+    font-family: 'Rubik', sans-serif;
+}
+
+.page {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    margin: 0 0 36px 0;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.dot {
+    width: 14px;
+    height: 14px;
+    margin-right: 10px;
+    background-color: #2a9d8f;
+    border-radius: 4px;
+}
+
+/* настройки */
+.settings {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding: 16px 24px;
+    background-color: #ffffff;
+    border: 1px solid #e2dccf;
+    border-radius: 14px;
+}
+
+.part {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.label {
+    font-size: 13px;
+    color: #9a9a8e;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.group {
+    display: flex;
+    padding: 4px;
+    background-color: #f3efe6;
+    border-radius: 10px;
+}
+
+.btn {
+    padding: 7px 16px;
+    border: none;
+    border-radius: 7px;
+    background: none;
+    color: #5c6b73;
+    font-family: 'Rubik', sans-serif;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.btn:hover {
+    color: #2f3e46;
+}
+
+.active {
+    background-color: #2a9d8f;
+    color: #ffffff;
+}
+
+.active:hover {
+    color: #ffffff;
+}
+
+.info {
+    height: 30px;
+    margin-bottom: 12px;
+    font-size: 20px;
+    font-weight: 500;
+    color: #2a9d8f;
+    white-space: pre;
+}
+
+/* текст */
+.box {
+    padding: 36px 40px;
+    background-color: #ffffff;
+    border: 1px solid #e2dccf;
+    border-radius: 14px;
+}
+
+#word-container {
+    position: relative;
+    height: 126px;
+    overflow: hidden;
+    font-family: 'PT Mono', monospace;
+    font-size: 24px;
+    line-height: 42px;
+}
+
+.waiting-letter {
+    color: #b3b1a6;
+}
+
+.typed-letter {
+    color: #2f3e46;
+}
+
+.wrong-letter {
+    color: #e76f51;
+    text-decoration: underline;
+}
+
+.wrong-space {
+    background-color: #f8d5cb;
+}
+
+.current {
+    background-color: #cdebe5;
+    border-radius: 3px;
+}
+
+.hidden-input {
+    position: absolute;
+    left: -1000px;
+    opacity: 0;
+}
+
+.restart {
+    display: block;
+    margin: 28px auto 0 auto;
+    padding: 10px 28px;
+    border: 1px solid #2a9d8f;
+    border-radius: 10px;
+    background: none;
+    color: #2a9d8f;
+    font-family: 'Rubik', sans-serif;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.restart:hover {
+    background-color: #2a9d8f;
+    color: #ffffff;
+}
