@@ -9,6 +9,11 @@ let started = false;
 const wordContainer = document.getElementById('word-container');
 const hiddenInput = document.getElementById('hidden-input');
 const info = document.getElementById('info');
+const result = document.getElementById('result');
+const wpmText = document.getElementById('wpm');
+const accText = document.getElementById('acc');
+const charsText = document.getElementById('chars');
+const errorsText = document.getElementById('errors');
 
 function makeText() {
     let count = amount;
@@ -59,6 +64,8 @@ function restart() {
     clearInterval(timer);
     started = false;
     timeLeft = amount;
+    wordContainer.style.display = 'block';
+    result.style.display = 'none';
 
     text = makeText();
     hiddenInput.value = '';
@@ -92,17 +99,32 @@ function finish() {
 
     const typedText = hiddenInput.value;
     let correct = 0;
+    let errors = 0;
     for (let i = 0; i < typedText.length; i++) {
         if (typedText[i] === text[i]) {
             correct++;
+        } else {
+            errors++;
         }
     }
 
     const minutes = (Date.now() - startTime) / 60000;
-    const wpm = Math.round(correct / 5 / minutes);
-    const acc = Math.round(correct / typedText.length * 100);
+    let wpm = 0;
+    let acc = 0;
 
-    info.textContent = 'wpm: ' + wpm + '   точность: ' + acc + '%';
+    if (minutes > 0) {
+        wpm = Math.round(correct / 5 / minutes);
+    }
+    if (typedText.length > 0) {
+        acc = Math.round(correct / typedText.length * 100);
+    }
+
+    wpmText.textContent = wpm;
+    accText.textContent = acc;
+    charsText.textContent = typedText.length;
+    errorsText.textContent = errors;
+    wordContainer.style.display = 'none';
+    result.style.display = 'block';
     setCursor(-1);
 }
 

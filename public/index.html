@@ -9,7 +9,10 @@
 <body>
 
     <div class="page">
-        <h1 class="logo"><span class="dot"></span>Negrotype</h1>
+        <div class="top">
+            <h1 class="logo"><span class="dot"></span>Negrotype</h1>
+            <a class="edu" href="/education" aria-label="Обучение" title="Обучение">🎓</a>
+        </div>
 
         <!-- настройки -->
         <div class="settings">
@@ -44,6 +47,28 @@
         <!-- текст для набора -->
         <div class="box">
             <div id="word-container"></div>
+            <div id="result" class="result" style="display: none;">
+                <h2>Результат</h2>
+                <div class="stats">
+                    <div class="stat">
+                        <span class="stat-name">скорость</span>
+                        <span class="stat-value"><span id="wpm"></span> <small>wpm</small></span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-name">точность</span>
+                        <span class="stat-value"><span id="acc"></span><small>%</small></span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-name">символы</span>
+                        <span class="stat-value" id="chars"></span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-name">ошибки</span>
+                        <span class="stat-value" id="errors"></span>
+                    </div>
+                </div>
+                <button class="restart" onclick="restart()">начать сначала</button>
+            </div>
         </div>
 
         <input id="hidden-input" class="hidden-input" autocomplete="off" spellcheck="false">
