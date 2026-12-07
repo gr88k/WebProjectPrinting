@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Урок — Negrotype</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+    <div class="page">
+        <h1 class="logo"><span class="dot"></span><span id="title">Урок</span></h1>
+
+        <div class="lesson-box" id="game">
+            <div class="lesson-info">
+                <span id="progress">0/0</span>
+                <span id="timer">0:00</span>
+            </div>
+            <div class="lesson-text" id="text"></div>
+            <input class="lesson-input" id="input" autocomplete="off" spellcheck="false">
+            <div class="lesson-buttons">
+                <button class="restart" onclick="restart()">начать заново</button>
+            </div>
+        </div>
+
+        <div class="lesson-box lesson-result" id="result" style="display: none;">
+            <h2>Урок завершён</h2>
+            <p>Скорость: <span id="wpm"></span> WPM</p>
+            <p>Ошибки: <span id="errors"></span></p>
+            <p>Время: <span id="total-time"></span></p>
+            <div class="lesson-buttons">
+                <button class="restart" onclick="restart()">пройти ещё раз</button>
+            </div>
+        </div>
+
+        <a class="lesson-link" href="/education">← все уроки</a>
+    </div>
+    <script src="lesson.js"></script>
+</body>
+</html>

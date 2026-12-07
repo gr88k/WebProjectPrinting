@@ -1,0 +1,52 @@
+.home-link {
+    display: inline-block;
+    margin-bottom: 20px;
+    color: #2a9d8f;
+    text-decoration: none;
+}
+
+.home-link:hover {
+    text-decoration: underline;
+}
+
+.lessons {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.lesson {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    padding: 24px;
+    background-color: #ffffff;
+    border: 1px solid #e2dccf;
+    border-radius: 14px;
+    color: #2f3e46;
+    text-decoration: none;
+}
+
+.lesson:hover {
+    border-color: #2a9d8f;
+}
+
+.lesson-number {
+    display: block;
+    margin-bottom: 12px;
+    color: #2a9d8f;
+    font-size: 13px;
+}
+
+.lesson-name {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 20px;
+    font-weight: 500;
+}
+
+.lesson-keys {
+    color: #9a9a8e;
+    font-family: 'PT Mono', monospace;
+    font-size: 16px;
+}

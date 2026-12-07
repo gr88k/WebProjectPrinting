@@ -1,0 +1,66 @@
+.lesson-box {
+    padding: 32px;
+    background-color: #ffffff;
+    border: 1px solid #e2dccf;
+    border-radius: 14px;
+}
+
+.lesson-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 24px;
+    color: #2a9d8f;
+    font-size: 18px;
+}
+
+.lesson-text {
+    min-height: 100px;
+    font-family: 'PT Mono', monospace;
+    font-size: 28px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.wait {
+    color: #b3b1a6;
+}
+
+.right {
+    color: #2a9d8f;
+}
+
+.wrong {
+    color: #e76f51;
+    text-decoration: underline;
+}
+
+.lesson-input {
+    position: absolute;
+    left: -1000px;
+    opacity: 0;
+}
+
+.lesson-result {
+    text-align: center;
+}
+
+.lesson-result h2 {
+    color: #2a9d8f;
+}
+
+.lesson-result p {
+    font-size: 20px;
+}
+
+.lesson-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.lesson-link {
+    display: inline-block;
+    margin-top: 28px;
+    color: #2a9d8f;
+    text-decoration: none;
+}
