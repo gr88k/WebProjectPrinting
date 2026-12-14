@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Вход — Negrotype</title>
+    <link rel="stylesheet" href="account.css">
+</head>
+<body>
+    <div class="box">
+        <a class="back" href="/">← На главную</a>
+        <h1>Вход</h1>
+        <p>Войди, чтобы сохранять свои результаты.</p>
+        <form id="form">
+            <label for="name">Никнейм</label>
+            <input id="name" name="name" minlength="3" maxlength="40" required>
+            <label for="password">Пароль</label>
+            <input id="password" name="password" type="password" required>
+            <button type="submit">Войти</button>
+        </form>
+        <div id="message" class="message"></div>
+        <p>Нет аккаунта? <a href="/register">Зарегистрироваться</a></p>
+    </div>
+    <script src="account.js"></script>
+</body>
+</html>

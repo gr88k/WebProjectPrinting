@@ -126,6 +126,16 @@ function finish() {
     wordContainer.style.display = 'none';
     result.style.display = 'block';
     setCursor(-1);
+
+    fetch('/api/result', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ wpm: wpm })
+    }).then(function(response) {
+        if (response.ok) {
+            updateAccountLink();
+        }
+    });
 }
 
 hiddenInput.addEventListener('input', function() {
@@ -208,8 +218,24 @@ function setAmount(btn) {
     restart();
 }
 
+function updateAccountLink() {
+    fetch('/api/me').then(function(response) {
+        return response.json();
+    }).then(function(user) {
+        const link = document.getElementById('account-link');
+        if (user.logged_in === true) {
+            link.textContent = user.name;
+            link.href = '/account';
+        } else {
+            link.textContent = 'Войти';
+            link.href = '/login';
+        }
+    });
+}
+
 document.body.addEventListener('click', function() {
     hiddenInput.focus();
 });
 
+updateAccountLink();
 restart();

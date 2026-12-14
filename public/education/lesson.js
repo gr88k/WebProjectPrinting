@@ -120,6 +120,12 @@ function finish() {
     totalTimeText.textContent = timerText.textContent;
     game.style.display = 'none';
     result.style.display = 'block';
+
+    fetch('/api/result', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ wpm: wpm })
+    });
 }
 
 input.addEventListener('input', function() {
