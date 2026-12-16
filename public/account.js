@@ -1,38 +1,37 @@
-const form = document.getElementById('form');
-const message = document.getElementById('message');
-const page = window.location.pathname;
-let action = '/api/login';
+var form = document.getElementById('form')
+var message = document.getElementById('message')
+var url = '/api/login'
 
-if (page === '/register.html' || page === '/register') {
-    action = '/api/register';
+if (window.location.pathname == '/register.html' || window.location.pathname == '/register') {
+    url = '/api/register'
 }
 
-form.addEventListener('submit', function(event) {
-    event.preventDefault();
-    message.textContent = 'Проверяем данные...';
-    const button = form.querySelector('button');
-    button.disabled = true;
+form.onsubmit = function(e) {
+    e.preventDefault()
+    message.innerHTML = 'Загрузка...'
+    var btn = form.querySelector('button')
+    btn.disabled = true
 
-    fetch(action, {
+    var nameInput = document.getElementById('name').value
+    var passInput = document.getElementById('password').value
+
+    fetch(url, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-            name: document.getElementById('name').value,
-            password: document.getElementById('password').value
-        })
-    }).then(function(response) {
-        return response.json().then(function(data) {
-            return { ok: response.ok, data: data };
-        });
-    }).then(function(result) {
-        if (result.ok) {
-            window.location.href = '/';
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({name: nameInput, password: passInput})
+    })
+    .then(function(res) { return res.json() })
+    .then(function(data) {
+        if (data.error) {
+            message.innerHTML = data.error
+            btn.disabled = false
         } else {
-            message.textContent = result.data.error || 'Не удалось войти';
-            button.disabled = false;
+            window.location.href = '/'
         }
-    }).catch(function() {
-        message.textContent = 'Не удалось связаться с сервером. Проверь, что server.py запущен.';
-        button.disabled = false;
-    });
-});
+    })
+    .catch(function(err) {
+        console.log(err)
+        message.innerHTML = 'Ошибка какая-то'
+        btn.disabled = false
+    })
+}
