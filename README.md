@@ -50,3 +50,21 @@ WebProjectPrinting/
 2. **Backend (`server.py`).** Обрабатывает запросы аутентификации, принимает результаты тренировок и уроков с клиента и сохраняет прогресс пользователя.
 3. **Database (`database.sql`).** Хранит учетные данные пользователей, историю попыток и пройденные этапы обучения.
 4. **Инфраструктура (`Dockerfile`, `compose.yaml`).** Обеспечивает воспроизводимое развертывание всего стека в изолированных контейнерах.
+
+## Запуск проекта
+
+1. **Сборка Docker-образа веб-приложения:**
+   ```powershell
+   docker build -t webprojectprinting-web .
+   ```
+
+2. **Запуск контейнеров в фоновом режиме:**
+   ```powershell
+   docker compose up -d
+   ```
+
+3. **Инициализация базы данных MySQL (импорт таблиц из `database.sql`):**
+   ```powershell
+   Get-Content .\database.sql | docker exec -i webprojectprinting-db-1 mysql -uroot -prootpassword
+   ```
+   
