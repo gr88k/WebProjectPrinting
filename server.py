@@ -8,13 +8,13 @@ import secrets
 import time
 import mysql.connector
 
-PORT = 8000
+PORT = int(os.environ.get("PORT", "8000"))
 DB_CONFIG = {
-    "host": "127.0.0.1",
-    "port": 3306,
+    "host": os.environ.get("MYSQL_HOST", "127.0.0.1"),
+    "port": int(os.environ.get("MYSQL_PORT", "3306")),
     "user": os.environ.get("MYSQL_USER", "root"),
     "password": os.environ.get("MYSQL_PASSWORD", ""),
-    "database": "negrotype"
+    "database": os.environ.get("MYSQL_DATABASE", "negrotype"),
 }
 SESSION_DAYS = 30
 
@@ -193,6 +193,6 @@ class Handler(SimpleHTTPRequestHandler):
 
 
 os.chdir(os.path.join(os.path.dirname(__file__), "public"))
-server = HTTPServer(("localhost", PORT), Handler)
+server = HTTPServer(("0.0.0.0", PORT), Handler)
 print("Сервер запущен: http://localhost:" + str(PORT))
 server.serve_forever()
