@@ -51,7 +51,6 @@ function setCursor(pos) {
     if (span) {
         span.classList.add('current');
 
-        // прокрутка: текущая строка всегда вторая сверху (42 - высота строки)
         if (span.offsetTop > 42) {
             wordContainer.scrollTop = span.offsetTop - 42;
         } else {
